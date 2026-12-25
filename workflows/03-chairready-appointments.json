@@ -1,0 +1,372 @@
+{
+  "name": "ChairReady Appointment Agent (Portfolio architecture)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -384,
+        -96
+      ],
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -48,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        192,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Booking"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        80,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "Get Availability"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "Customer Data"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        -96
+      ],
+      "id": "00000000-0000-4000-8000-000000000006",
+      "name": "Incoming Message"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -144,
+        -112
+      ],
+      "id": "00000000-0000-4000-8000-000000000007",
+      "name": "ChairReady Agent"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        -112
+      ],
+      "id": "00000000-0000-4000-8000-000000000008",
+      "name": "Send Reply"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000009",
+      "name": "Model"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        -272
+      ],
+      "id": "00000000-0000-4000-8000-000000000010",
+      "name": "scheduleTrigger 10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        -272
+      ],
+      "id": "00000000-0000-4000-8000-000000000011",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        -272
+      ],
+      "id": "00000000-0000-4000-8000-000000000012",
+      "name": "Send Reminder"
+    },
+    {
+      "parameters": {
+        "content": "## Portfolio architecture\nConfiguration and credentials intentionally omitted."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        -480
+      ],
+      "id": "00000000-0000-4000-8000-000000000013",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        144
+      ],
+      "id": "00000000-0000-4000-8000-000000000014",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        464,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000015",
+      "name": "Cancel Appointment"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000016",
+      "name": "Update Appointment Status"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000017",
+      "name": "Get Appointment Row"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        160
+      ],
+      "id": "00000000-0000-4000-8000-000000000018",
+      "name": "Delete Appointment Row"
+    }
+  ],
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Booking": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Availability": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Data": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incoming Message": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ChairReady Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "scheduleTrigger 10": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancel Appointment": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Appointment Status": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Appointment Row": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Appointment Row": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChairReady Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
