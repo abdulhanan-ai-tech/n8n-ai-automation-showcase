@@ -1,0 +1,14 @@
+# Local secrets and private workflow exports
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials/
+secrets/
+private/
+exports-private/
+pin-data/
+*.local.json
+.DS_Store
+Thumbs.db
