@@ -1,0 +1,355 @@
+{
+  "name": "Shizo Voice Agent (Portfolio architecture)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        320
+      ],
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        336
+      ],
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        320
+      ],
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1376,
+        320
+      ],
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        80
+      ],
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "googleSheets 5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        80
+      ],
+      "id": "00000000-0000-4000-8000-000000000006",
+      "name": "Check 10-Min Window"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        80
+      ],
+      "id": "00000000-0000-4000-8000-000000000007",
+      "name": "if 7"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1376,
+        -144
+      ],
+      "id": "00000000-0000-4000-8000-000000000008",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        64
+      ],
+      "id": "00000000-0000-4000-8000-000000000009",
+      "name": "Cancelled Orders"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        64
+      ],
+      "id": "00000000-0000-4000-8000-000000000010",
+      "name": "googleSheets 10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        64
+      ],
+      "id": "00000000-0000-4000-8000-000000000011",
+      "name": "Send a message1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1376,
+        64
+      ],
+      "id": "00000000-0000-4000-8000-000000000012",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST"
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -448,
+        96
+      ],
+      "id": "00000000-0000-4000-8000-000000000013",
+      "name": "Place Order"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -240,
+        96
+      ],
+      "id": "00000000-0000-4000-8000-000000000014",
+      "name": "if 14"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        496,
+        336
+      ],
+      "id": "00000000-0000-4000-8000-000000000015",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1376,
+        544
+      ],
+      "id": "00000000-0000-4000-8000-000000000016",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "content": "## Portfolio architecture\nConfiguration and credentials intentionally omitted."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -176
+      ],
+      "id": "00000000-0000-4000-8000-000000000017",
+      "name": "Sticky Note"
+    }
+  ],
+  "connections": {
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "googleSheets 5": {
+      "main": [
+        [
+          {
+            "node": "Check 10-Min Window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check 10-Min Window": {
+      "main": [
+        [
+          {
+            "node": "if 7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if 7": {
+      "main": [
+        [
+          {
+            "node": "Cancelled Orders",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelled Orders": {
+      "main": [
+        [
+          {
+            "node": "googleSheets 10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "googleSheets 10": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Place Order": {
+      "main": [
+        [
+          {
+            "node": "if 14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if 14": {
+      "main": [
+        [
+          {
+            "node": "googleSheets 5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
